@@ -55,3 +55,25 @@
 |__WPADIP__|||Proxy server IP to be included in a basic wpad.dat response for WPAD enabled browsers. This parameter must be used with WPADPort.|
 |__WPADPort__|||Proxy server port to be included in a basic wpad.dat response for WPAD enabled browsers. This parameter must be used with WPADIP.|
 |__WPADResponse__|||wpad.dat file contents to serve as the wpad.dat response. This parameter will not be used if WPADIP and WPADPort are set. Use PowerShell character escapes where necessary.|
+
+### Output Related
+
+|Parameter|Default|Valid Values|Description
+|:-----------|:-----------|:-----------|:--------------------------------|
+|__ConsoleStatus__|N||Interval in minutes for displaying all unique captured hashes and credentials. This is useful for displaying full capture lists when running through a shell that does not have access to the support functions.|
+|__ConsoleUnique__|Y|Y/N|Enable/Disable displaying challenge/response hashes for only unique IP, domain/hostname, and username combinations when real time console output is enabled.|
+|__FileOutput__|N|Y/N|Enable/Disable real time file output.|
+|__FileOutputDirectory__|||Valid path to an output directory for log and capture files. FileOutput must also be enabled.|
+|__FileUnique__|Y|Y/N|Enable/Disable outputting challenge/response hashes for only unique IP, domain/hostname, and username combinations when real time file output is enabled.|
+
+## Miscellaneous  
+
+|Parameter|Default|Valid Values|Description
+|:-----------|:-----------|:-----------|:--------------------------------|
+|__Elevated__|Y|Y/N|Set the privilege mode. Auto will determine if Inveigh is running with elevated privilege. If so, options that require elevated privilege can be used.|
+|__Inspect__|||Switch to disable LLMNR, NBNS, HTTP, and SMB in order to only inspect LLMNR/NBNS traffic. 
+|__IP__|||Local IP address for listening and packet sniffing. This IP address will also be used for LLMNR/mDNS/NBNS spoofing if the SpooferIP parameter is not set.|
+|__MachineAccounts__|N|Y/N|Enable/Disable showing NTLM challenge/response captures from machine accounts.   
+|__SMB__|Y|Y/N|Enable/Disable SMB challenge/response capture. Warning, LLMNR/NBNS spoofing can still direct targets to the host system's SMB server. Block TCP ports 445/139 or kill the SMB services if you need to prevent login requests from being processed by the Inveigh host.|
+|__RunCount__|||Number of NTLMv1/NTLMv2 captures to perform before auto-exiting.|
+|__RunTime__|||Run time duration in minutes.|
