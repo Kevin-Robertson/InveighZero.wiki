@@ -67,8 +67,7 @@
 |__FileUnique__|Y|Y/N|Enable/Disable outputting challenge/response hashes for only unique IP, domain/hostname, and username combinations when real time file output is enabled.|
 |__Pcap__|N|Y/N|Enable/Disable dumping TCP/UDP packets to a pcap file or memory.|
 |__PcapPortsTCP__|139, 445||Comma separated list of TCP ports to filter which packets will be written to the pcap file. Use 'All' to capture on all ports.|
-|__PcapPortsUDP__|||Comma separated list of UDP ports to filter which packets will be written to the pcap file.
-Use 'All' to capture on all ports.|
+|__PcapPortsUDP__|||Comma separated list of UDP ports to filter which packets will be written to the pcap file. Use 'All' to capture on all ports.|
 
 ## Miscellaneous  
 
