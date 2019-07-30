@@ -18,3 +18,26 @@
 |__SpooferIPsIgnore__|||Comma separated list of source IP addresses to ignore when spoofing.|
 |__SpooferIPsReply__|||Comma separated list of source IP addresses to respond to when spoofing.|
 |__SpooferRepeat__|Y|Y/N|Enable/Disable repeated LLMNR/NBNS spoofs to a victim system after one user challenge/response has been captured.|
+
+### HTTP/HTTPS/Proxy Related
+
+|Parameter|Default|Valid Values|Description
+|:-----------|:-----------|:-----------|:--------------------------------|
+|__Challenge__|||16 character hex NTLM challenge for use with the HTTP listener. If left blank, a random challenge will be generated for each request. This will only be used for non-relay captures.|
+|__HTTP__|Y|Y/N|Enable/Disable HTTP challenge/response capture.|
+|__HTTPAuth__|NTLM|Anonymous, Basic, NTLM, NTLMNoESS|HTTP/HTTPS server authentication type. This setting does not apply to wpad.dat requests. NTLMNoESS turns off the 'Extended Session Security' flag during negotiation.|
+|__HTTPBasicRealm__|||Realm name for Basic authentication. This parameter applies to both HTTPAuth and WPADAuth.  
+|__HTTPIP__|0.0.0.0||IP address for the HTTP listener.|
+|__HTTPPort__|80||TCP port for the HTTP listener.|
+|__HTTPResponse__|||String or HTML to serve as the default HTTP/HTTPS response. This response will not be used for wpad.dat requests. This parameter will not be used if HTTPDir is set. Use PowerShell character escapes where necessary.|
+|__Proxy__|N|Y/N|Enable/Disable proxy server authentication captures.|
+|__ProxyAuth__|NTLM|Basic, NTLM, NTLMNoESS|Proxy server authentication type.|
+|__ProxyIgnore__|Firefox||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will not be sent the wpad.dat file used for capturing proxy authentications. Firefox does not work correctly with the proxy server failover setup. Firefox will be left unable to connect to any sites until the proxy is cleared. Remove "Firefox" from this list to attack Firefox. If attacking Firefox, consider setting -SpooferRepeat N to limit attacks against a single target so that victims can recover Firefox connectivity by closing and reopening.|
+|__ProxyIP__|0.0.0.0||IP address for the proxy listener.| 
+|__ProxyPort__|8492||TCP port for the proxy listener.|
+|__WPADAuth__|NTLM|Anonymous, Basic, NTLM, NTLMNoESS|HTTP/HTTPS server authentication type for wpad.dat requests. Setting to Anonymous can prevent browser login prompts. NTLMNoESS turns off the 'Extended Session Security' flag during negotiation.|
+|__WPADAuthIgnore__|Firefox||Comma separated list of keywords to use for filtering browser user agents. Matching browsers will be skipped for NTLM authentication. This can be used to filter out browsers like Firefox that display login popups for authenticated wpad.dat requests such as Firefox.|
+|__WPADDirectHosts__|||Comma separated list of hosts to list as direct in the wpad.dat file. Listed hosts will not be routed through the defined proxy.|
+|__WPADIP__|||Proxy server IP to be included in a basic wpad.dat response for WPAD enabled browsers. This parameter must be used with WPADPort.|
+|__WPADPort__|||Proxy server port to be included in a basic wpad.dat response for WPAD enabled browsers. This parameter must be used with WPADIP.|
+|__WPADResponse__|||wpad.dat file contents to serve as the wpad.dat response. This parameter will not be used if WPADIP and WPADPort are set. Use PowerShell character escapes where necessary.|
