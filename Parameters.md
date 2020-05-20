@@ -4,19 +4,31 @@
 
 |Parameter|Default|Valid Values|Description
 |:-----------|:-----------|:-----------|:--------------------------------|
+|__DHCPv6__|N|Y/N|Enable/Disable DHCPv6 spoofer.|
+|__DHCPv6DNSSuffix__|||DNS search suffix to include in DHCPv6 responses.|
+|__DHCPv6RA__|30||DHCPv6 ICMPv6 router advertise interval. Set to 0 to disable.|
+|__DNS__|Y|Y/N|Enable/Disable DNS spoofer.|
+|__DNSHost__|||Fully qualified hostname to use SOA/SRV responses.|
+|__DNSTTL__|30||DNS TTL in seconds for the response packet.| 
 |__LLMNR__|Y|Y/N|Enable/Disable LLMNR spoofer.|
+|__LLMNRv6__|Y|Y/N|Enable/Disable IPv6 LLMNR spoofer.|
 |__LLMNRTTL__|30||LLMNR TTL in seconds for the response packet.| 
 |__mDNS__|N|Y/N|Enable/Disable mDNS spoofing.|
 |__mDNSTTL__|120||mDNS TTL in seconds for the response packet.|
-|__mDNSTypes__|QU|QU, QM|Comma separated list of mDNS types to spoof. Note that QM will send the response to 224.0.0.251.|
+|__mDNSQuestions__|QU, QM|QU, QM|Comma separated list of mDNS question types to spoof. Note that QM will send the response to 224.0.0.251.|
 |__NBNS__|N|Y/N|Enable/Disable NBNS spoofer.|
 |__NBNSTTL__|165||NBNS TTL in seconds for the response packet.|
 |__NBNSTypes__|00,20|00, 03, 20, 1B|Comma separated list of NBNS types to spoof. Types include 00 = Workstation Service, 03 = Messenger Service, 20 = Server Service, 1B = Domain Name|
+|__SpooferDomainssIgnore__|||Comma separated list of requested domains to ignore when spoofing with DNS.|
+|__SpooferDomainssReply__|||Comma separated list of requested domains to respond to when spoofing with DNS.|
 |__SpooferHostsIgnore__|||Comma separated list of requested hostnames to ignore when spoofing.|
 |__SpooferHostsReply__|||Comma separated list of requested hostnames to respond to when spoofing with LLMNR and NBNS. Listed hostnames will override the whitelist created through SpooferLearning.|
 |__SpooferIP__|Local IP||Response IP address for spoofing. This parameter is only necessary when redirecting victims to a system other than the Inveigh host.|
+|__SpooferIPv6__|Local IPv6||IPv6 address for DHCPv6/LLMNR spoofing. This parameter is only necessary when redirecting victims to a system other than the Inveigh host.|
 |__SpooferIPsIgnore__|||Comma separated list of source IP addresses to ignore when spoofing.|
 |__SpooferIPsReply__|||Comma separated list of source IP addresses to respond to when spoofing.|
+|__SpooferMACsIgnore__|||Comma separated list of MAC addresses to ignore when DHCPv6 spoofing.|
+|__SpooferMACsReply__|||Comma separated list of MAC addresses to respond to when DHCPv6 spoofing.|
 |__SpooferRepeat__|Y|Y/N|Enable/Disable repeated LLMNR/NBNS spoofs to a victim system after one user challenge/response has been captured.|
 
 ### HTTP/HTTPS/Proxy Related
@@ -51,7 +63,7 @@
 |__FileOutput__|Y|Y/N|Enable/Disable real time file output.|
 |__FileOutputDirectory__|||Valid path to an output directory for log and capture files. FileOutput must also be enabled.|
 |__FileUnique__|Y|Y/N|Enable/Disable outputting challenge/response hashes for only unique IP, domain/hostname, and username combinations when real time file output is enabled.|
-|__Pcap__|N|Y/N|Enable/Disable dumping TCP/UDP packets to a pcap file or memory.|
+|__Pcap__|N|Y/N|Enable/Disable dumping IPv4 TCP/UDP packets to a pcap file or memory.|
 |__PcapTCP__|139, 445||Comma separated list of TCP ports to filter which packets will be written to the pcap file. Use 'All' to capture on all ports.|
 |__PcapUDP__|||Comma separated list of UDP ports to filter which packets will be written to the pcap file. Use 'All' to capture on all ports.|
 
@@ -61,7 +73,8 @@
 |:-----------|:-----------|:-----------|:--------------------------------|
 |__Elevated__|Y|Y/N|Set the privilege mode. Auto will determine if Inveigh is running with elevated privilege. If so, options that require elevated privilege can be used.|
 |__Inspect__|||Switch to disable LLMNR, NBNS, HTTP, and SMB in order to only inspect LLMNR/NBNS traffic. 
-|__IP__|||Local IP address for listening and packet sniffing. This IP address will also be used for LLMNR/mDNS/NBNS spoofing if the SpooferIP parameter is not set.|
+|__IP__|||Local IP address for listening and packet sniffing. This IP address will also be used for spoofing if the SpooferIP parameter is not set.|
+|__IPv6__|||Local IPv6 address for listening and packet sniffing. This IP address will also be. This IP address will also be used for spoofing if the SpooferIPv6 arg is not set..|
 |__MachineAccounts__|N|Y/N|Enable/Disable showing NTLM challenge/response captures from machine accounts.   
 |__SMB__|Y|Y/N|Enable/Disable SMB challenge/response capture. Warning, LLMNR/NBNS spoofing can still direct targets to the host system's SMB server. Block TCP ports 445/139 or kill the SMB services if you need to prevent login requests from being processed by the Inveigh host.|
 |__RunCount__|||Number of NTLMv1/NTLMv2 captures to perform before auto-exiting.|
