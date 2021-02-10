@@ -4,7 +4,7 @@ DHCPv6 or the ADIDNS (coming soon) WPAD attack can be leveraged to capture hashe
 
 Most of the connections are over HTTPS so proxy auth works well. I've had limited success triggering authentication directly to the few that are HTTP.  
 
-# Endpoints
+* Endpoints  
 https://docs.microsoft.com/en-us/windows/privacy/manage-windows-1903-endpoints  
 https://docs.microsoft.com/en-us/windows/privacy/manage-windows-2004-endpoints  
 
