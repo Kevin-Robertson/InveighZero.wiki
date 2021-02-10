@@ -62,6 +62,7 @@
 |__ConsoleUnique__|Y|Y/N|Enable/Disable displaying challenge/response hashes for only unique IP, domain/hostname, and username combinations when real time console output is enabled.|
 |__FileOutput__|Y|Y/N|Enable/Disable real time file output.|
 |__FileOutputDirectory__|||Valid path to an output directory for log and capture files. FileOutput must also be enabled.|
+|__FilePrefix__|Inveigh||String that is prefixed to logfiles written to disk. Files are written in format of prefix-Log.txt.
 |__FileUnique__|Y|Y/N|Enable/Disable outputting challenge/response hashes for only unique IP, domain/hostname, and username combinations when real time file output is enabled.|
 |__Pcap__|N|Y/N|Enable/Disable dumping IPv4 TCP/UDP packets to a pcap file or memory.|
 |__PcapTCP__|139, 445||Comma separated list of TCP ports to filter which packets will be written to the pcap file. Use 'All' to capture on all ports.|
