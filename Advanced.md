@@ -10,7 +10,7 @@ https://docs.microsoft.com/en-us/windows/privacy/manage-windows-2004-endpoints
 
 
 * Example    
-`Inveigh.exe -DHCPv6 Y -WPADAuth anonymous -Proxy Y`   
+`Inveigh.exe -Elevated N -DHCPv6 Y -WPADAuth anonymous -Proxy Y`   
 
 * Cleanup   
 The wpad configs seem to stick around for awhile to to prevent Windows from continuing to reach out to your proxy, an all direct proxy can be delivered to clear out the config.  
